@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mi Diario</title>
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <!-- Fondo animado (constelación) -->
+  <div id="stars"></div>
+  <div id="twinkling"></div>
+
+  <div class="app-container">
+    <!-- Login -->
+    <div id="login-screen" class="card center">
+      <h1>Mi Diario</h1>
+      <input id="username" placeholder="Usuario" />
+      <input id="password" type="password" placeholder="Contraseña" />
+      <button id="btn-login">Ingresar</button>
+      <p class="hint">Usuario: usuario · Contraseña: <strong>1234</strong></p>
+    </div>
+
+    <!-- Main -->
+    <div id="main-screen" class="hidden">
+      <header class="topbar">
+        <h2>Mi Diario</h2>
+        <div>
+          <button id="btn-new">+ Nueva entrada</button>
+          <button id="btn-settings">Configuración</button>
+          <button id="btn-logout" class="danger">Salir</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="leftpanel">
+          <div class="calendar-filter">
+            <label>Filtrar por fecha: <input type="date" id="filter-date" /></label>
+            <button id="btn-clear-filter">Mostrar todo</button>
+          </div>
+
+          <ul id="entries-list" class="entries"></ul>
+        </section>
+
+        <section class="rightpanel">
+          <!-- Editor -->
+          <div id="editor" class="card hidden">
+            <h3 id="editor-title">Nueva entrada</h3>
+            <input id="entry-title" placeholder="Título (opcional)" />
+            <textarea id="entry-body" rows="8" placeholder="Escribe aquí..."></textarea>
+
+            <div class="editor-controls">
+              <div class="stickers">
+                <label>Stickers:</label>
+                <button class="sticker">😊</button>
+                <button class="sticker">🌟</button>
+                <button class="sticker">📷</button>
+                <button class="sticker">💡</button>
+                <button class="sticker">❤️</button>
+              </div>
+
+              <div class="actions">
+                <button id="btn-save">Guardar</button>
+                <button id="btn-delete" class="danger hidden">Eliminar</button>
+                <button id="btn-cancel">Cancelar</button>
+              </div>
+            </div>
+            <p class="small">Hora de guardado: <span id="save-time">—</span></p>
+          </div>
+
+          <!-- Settings -->
+          <div id="settings" class="card hidden">
+            <h3>Configuración</h3>
+            <label>
+            <label>
+              Tamaño de letra:
+              <select id="font-size">
+                <option value="16">Normal</option>
+                <option value="20" selected>Grande</option>
+                <option value="24">Muy grande</option>
+              </select>
+            </label>
+
+            <label>
+              Fondo animado:
+              <input type="checkbox" id="toggle-bg" checked />
+            </label>
+
+            <button id="btn-close-settings">Cerrar</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
